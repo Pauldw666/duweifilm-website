@@ -390,9 +390,9 @@
   .poster-wall-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:28px;border-bottom:1px solid var(--line);padding-bottom:16px}
   .poster-wall-head h3{font-family:var(--serif);font-size:clamp(20px,2vw,28px);font-weight:700;color:var(--teal)}
   .poster-wall-head span{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--ink-30);text-transform:uppercase}
-  .poster-scroll{overflow:hidden;padding-bottom:20px}
-  .poster-scroll .poster-track{display:inline-flex;gap:16px;animation:posterMarquee 60s linear infinite}
-  .poster-scroll:hover .poster-track{animation-play-state:paused}
+  .poster-scroll{overflow-x:auto;overflow-y:hidden;padding-bottom:20px;scrollbar-width:none;-ms-overflow-style:none;-webkit-overflow-scrolling:touch}
+  .poster-scroll::-webkit-scrollbar{display:none}
+  .poster-scroll .poster-track{display:inline-flex;gap:16px}
   .poster-card{flex:0 0 auto;width:160px;cursor:pointer}
   .poster-card img{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:6px;display:block;transition:transform .4s cubic-bezier(.22,1,.36,1),box-shadow .4s}
   .poster-card:hover img{transform:translateY(-6px);box-shadow:0 12px 30px rgba(0,0,0,.2)}
@@ -400,7 +400,6 @@
   .poster-card .poster-yr{font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:var(--teal);display:block}
   .poster-card .poster-title{font-size:13px;font-weight:600;color:var(--ink);display:block;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .poster-card .poster-role{font-size:11px;color:var(--ink-60);display:block;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  @keyframes posterMarquee{to{transform:translateX(-50%)}}
   @media (max-width:900px){
     .poster-card{width:130px}
     .poster-scroll .poster-track{gap:12px}
@@ -602,11 +601,35 @@
           </div>
         </div>
         <div class="poster-card">
+          <img src="posters/黑夜告白.jpg" alt="黑夜告白" loading="lazy" decoding="async">
+          <div class="poster-info">
+            <span class="poster-yr">2026</span>
+            <span class="poster-title">《黑夜告白》</span>
+            <span class="poster-role">调色技术</span>
+          </div>
+        </div>
+        <div class="poster-card">
           <img src="posters/猫和老鼠：星盘奇缘.jpg" alt="猫和老鼠：星盘奇缘" loading="lazy" decoding="async">
           <div class="poster-info">
             <span class="poster-yr">2025</span>
             <span class="poster-title">《猫和老鼠：星盘奇缘》</span>
             <span class="poster-role">项目总监</span>
+          </div>
+        </div>
+        <div class="poster-card">
+          <img src="posters/扫毒风暴.jpg" alt="扫毒风暴" loading="lazy" decoding="async">
+          <div class="poster-info">
+            <span class="poster-yr">2025</span>
+            <span class="poster-title">《扫毒风暴》</span>
+            <span class="poster-role">技术支持</span>
+          </div>
+        </div>
+        <div class="poster-card">
+          <img src="posters/守护者们.jpg" alt="守护者们" loading="lazy" decoding="async">
+          <div class="poster-info">
+            <span class="poster-yr">2025</span>
+            <span class="poster-title">《守护者们》</span>
+            <span class="poster-role">技术支持</span>
           </div>
         </div>
         <div class="poster-card">
@@ -674,6 +697,14 @@
           </div>
         </div>
         <div class="poster-card">
+          <img src="posters/摇滚狂花.jpg" alt="摇滚狂花" loading="lazy" decoding="async">
+          <div class="poster-info">
+            <span class="poster-yr">2022</span>
+            <span class="poster-title">《摇滚狂花》</span>
+            <span class="poster-role">视频技术</span>
+          </div>
+        </div>
+        <div class="poster-card">
           <img src="posters/我们的样子像极了爱情.jpg" alt="我们的样子像极了爱情" loading="lazy" decoding="async">
           <div class="poster-info">
             <span class="poster-yr">2022</span>
@@ -695,6 +726,14 @@
             <span class="poster-yr">2022</span>
             <span class="poster-title">《不要忘记我爱你》</span>
             <span class="poster-role">传输员</span>
+          </div>
+        </div>
+        <div class="poster-card">
+          <img src="posters/盛装.jpg" alt="盛装" loading="lazy" decoding="async">
+          <div class="poster-info">
+            <span class="poster-yr">2022</span>
+            <span class="poster-title">《盛装》</span>
+            <span class="poster-role">调色技术支持</span>
           </div>
         </div>
         <div class="poster-card">
@@ -738,6 +777,14 @@
           </div>
         </div>
         <div class="poster-card">
+          <img src="posters/怪你过分美丽.jpg" alt="怪你过分美丽" loading="lazy" decoding="async">
+          <div class="poster-info">
+            <span class="poster-yr">2020</span>
+            <span class="poster-title">《怪你过分美丽》</span>
+            <span class="poster-role">视频技术</span>
+          </div>
+        </div>
+        <div class="poster-card">
           <img src="posters/怪物先生.jpg" alt="怪物先生" loading="lazy" decoding="async">
           <div class="poster-info">
             <span class="poster-yr">2020</span>
@@ -751,6 +798,14 @@
             <span class="poster-yr">2020</span>
             <span class="poster-title">《月半爱丽丝》</span>
             <span class="poster-role">视频技术</span>
+          </div>
+        </div>
+        <div class="poster-card">
+          <img src="posters/我在未来等你.jpg" alt="我在未来等你" loading="lazy" decoding="async">
+          <div class="poster-info">
+            <span class="poster-yr">2019</span>
+            <span class="poster-title">《我在未来等你》</span>
+            <span class="poster-role">DIT总监</span>
           </div>
         </div>
         <div class="poster-card">
@@ -993,9 +1048,35 @@
   }, { threshold: 0.1 });
   document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
-  // poster wall auto-scroll loop
+  // poster wall: JS-driven seamless auto-scroll (rAF), hover pause + manual swipe
+  const posterScroll = document.querySelector('.poster-scroll');
   const posterTrack = document.getElementById('posterTrack');
-  if (posterTrack) { posterTrack.innerHTML += posterTrack.innerHTML; }
+  if (posterScroll && posterTrack) {
+    posterTrack.innerHTML += posterTrack.innerHTML; // duplicate once for seamless wrap
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const SPEED = 55; // px per second
+    let hoverPause = false, interactPause = false, resumeTimer = null, lastT = performance.now();
+    const halfWidth = () => posterTrack.scrollWidth / 2;
+    const wrap = () => { const h = halfWidth(); if (h > 0 && posterScroll.scrollLeft >= h) posterScroll.scrollLeft -= h; };
+    const userAct = () => {
+      interactPause = true; clearTimeout(resumeTimer);
+      resumeTimer = setTimeout(() => { interactPause = false; }, 2500);
+    };
+    posterScroll.addEventListener('mouseenter', () => { hoverPause = true; });
+    posterScroll.addEventListener('mouseleave', () => { hoverPause = false; });
+    posterScroll.addEventListener('pointerdown', userAct);
+    posterScroll.addEventListener('touchstart', userAct, { passive: true });
+    posterScroll.addEventListener('wheel', userAct, { passive: true });
+    if (!reduceMotion) {
+      const step = now => {
+        const dt = Math.min((now - lastT) / 1000, 0.05); lastT = now;
+        if (!hoverPause && !interactPause) posterScroll.scrollLeft += SPEED * dt;
+        wrap();
+        requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    }
+  }
 
   // services tabs
   const svcData = {
