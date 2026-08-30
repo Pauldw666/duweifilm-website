@@ -385,25 +385,25 @@
     .studio-hero{aspect-ratio:16/9}
   }
 
-  /* ============ POSTER WALL : horizontal scroll ============ */
+  /* ============ POSTER WALL : auto-scrolling marquee ============ */
   .poster-wall{margin-top:80px}
   .poster-wall-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:28px;border-bottom:1px solid var(--line);padding-bottom:16px}
   .poster-wall-head h3{font-family:var(--serif);font-size:clamp(20px,2vw,28px);font-weight:700;color:var(--teal)}
   .poster-wall-head span{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--ink-30);text-transform:uppercase}
-  .poster-scroll{display:flex;gap:16px;overflow-x:auto;padding-bottom:20px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
-  .poster-scroll::-webkit-scrollbar{height:4px}
-  .poster-scroll::-webkit-scrollbar-track{background:var(--line);border-radius:4px}
-  .poster-scroll::-webkit-scrollbar-thumb{background:var(--teal);border-radius:4px}
-  .poster-card{flex:0 0 auto;width:160px;scroll-snap-align:start;cursor:pointer}
+  .poster-scroll{overflow:hidden;padding-bottom:20px}
+  .poster-scroll .poster-track{display:inline-flex;gap:16px;animation:posterMarquee 60s linear infinite}
+  .poster-scroll:hover .poster-track{animation-play-state:paused}
+  .poster-card{flex:0 0 auto;width:160px;cursor:pointer}
   .poster-card img{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:6px;display:block;transition:transform .4s cubic-bezier(.22,1,.36,1),box-shadow .4s}
   .poster-card:hover img{transform:translateY(-6px);box-shadow:0 12px 30px rgba(0,0,0,.2)}
   .poster-card .poster-info{margin-top:10px}
   .poster-card .poster-yr{font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:var(--teal);display:block}
   .poster-card .poster-title{font-size:13px;font-weight:600;color:var(--ink);display:block;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .poster-card .poster-role{font-size:11px;color:var(--ink-60);display:block;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  @keyframes posterMarquee{to{transform:translateX(-50%)}}
   @media (max-width:900px){
     .poster-card{width:130px}
-    .poster-scroll{gap:12px}
+    .poster-scroll .poster-track{gap:12px}
   }
 </style>
 </head>
@@ -573,6 +573,7 @@
         <span>2010 — 2026 · 横向滚动</span>
       </div>
       <div class="poster-scroll">
+        <div class="poster-track" id="posterTrack">
         <div class="poster-card">
           <img src="posters/惊蛰无声.jpg" alt="惊蛰无声" loading="lazy" decoding="async">
           <div class="poster-info">
@@ -846,6 +847,7 @@
           </div>
         </div>
       </div>
+      </div>
     </div>
 
   </div>
@@ -995,6 +997,10 @@
     entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
   }, { threshold: 0.1 });
   document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // poster wall auto-scroll loop
+  const posterTrack = document.getElementById('posterTrack');
+  if (posterTrack) { posterTrack.innerHTML += posterTrack.innerHTML; }
 
   // services tabs
   const svcData = {
